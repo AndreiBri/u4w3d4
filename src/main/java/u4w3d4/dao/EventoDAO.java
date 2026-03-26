@@ -5,6 +5,7 @@ import jakarta.persistence.EntityTransaction;
 import jakarta.persistence.TypedQuery;
 import u4w3d4.entities.Concerto;
 import u4w3d4.entities.Evento;
+import u4w3d4.entities.PartitaDiCalcio;
 import u4w3d4.enums.Genere;
 
 import java.util.List;
@@ -77,6 +78,20 @@ public class EventoDAO {
                 Concerto.class
         );
         query.setParameter("genere", genere);
+        return query.getResultList();
+    }
+
+    // Partite vinte in Casa
+    public List<PartitaDiCalcio> getPartiteVinteInCasa() {
+        String jpql = "SELECT p FROM PartitaDiCalcio p WHERE p.numeroGolSquadraDiCasa > p.numeroGolSquadraOspite";
+        TypedQuery<PartitaDiCalcio> query = em.createQuery(jpql, PartitaDiCalcio.class);
+        return query.getResultList();
+    }
+
+    //Partite vinte in Trasferta
+    public List<PartitaDiCalcio> getPartiteVinteTrasferta() {
+        String jpql = "SELECT p FROM PartitaDiCalcio p WHERE p.numeroGolSquadraOspite > p.numeroGolSquadraDiCasa";
+        TypedQuery<PartitaDiCalcio> query = em.createQuery(jpql, PartitaDiCalcio.class);
         return query.getResultList();
     }
 }
